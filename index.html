@@ -7,162 +7,113 @@
 <title>CollegeOS | جامعة القادسية</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#f3f6fb;color:#26354b;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
-}
-button{font:inherit;cursor:pointer}
-header{
- background:white;padding:20px;border:1px solid #e6edf5;
- border-radius:20px;margin:16px;display:flex;
- justify-content:space-between;align-items:center;gap:10px
-}
-header h2{margin:0;font-size:23px}
-.brand{color:#246da8;font-weight:bold}
-.container{padding:12px 18px 35px;max-width:1000px;margin:auto}
-.muted{color:#8998ad;line-height:1.9}
-.card{
- background:white;border:1px solid #e7edf5;
- border-radius:22px;padding:20px;margin-bottom:16px;
- box-shadow:0 3px 12px #233d5b08
-}
-h1{font-size:25px;margin:15px 0 8px}
-h3{margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.dept{
- text-align:right;background:white;border:1px solid #e1eaf5;
- border-radius:20px;padding:19px 15px;min-height:145px;
- color:#26354b;transition:.2s
-}
-.dept:active{background:#eaf3ff}
-.dept .num{
- background:#eaf3ff;color:#2874b8;width:40px;height:40px;
- border-radius:12px;display:grid;place-items:center;
- font-weight:bold;margin-bottom:13px
-}
-.dept strong{display:block;font-size:16px;line-height:1.7}
-.dept small{color:#8a9bb0}
-.btn{
- border:0;border-radius:12px;background:#176ba8;
- color:white;padding:13px 19px
-}
-.btn.light{background:#eaf3ff;color:#176ba8}
-.btn.full{width:100%;margin-top:15px}
-input{
- width:100%;padding:16px;border:1px solid #dce5f0;
- border-radius:13px;margin:9px 0 17px;font-size:16px
-}
-label{display:block;margin-top:14px}
-.login{
- max-width:520px;margin:55px auto;background:white;
- padding:30px;border-radius:30px;text-align:center
-}
-.logo{
- width:85px;height:85px;background:#176ba8;color:white;
- display:grid;place-items:center;border-radius:25px;
- font-size:35px;font-weight:bold;margin:auto
-}
-.stat{font-size:27px;color:#2874b8;font-weight:bold}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.action{
- background:#f7faff;border:1px solid #e0eaf6;
- padding:20px 10px;border-radius:16px;color:#2874b8
-}
-.action span{display:block;font-size:25px;margin-bottom:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tabs button{border:1px solid #dce7f3;background:white;
- color:#42617f;padding:10px 13px;border-radius:12px}
-.tabs button.active{background:#176ba8;color:white}
-.notice{background:#f0f6fd;padding:15px;border-radius:14px;
- color:#57718c;line-height:1.9}
+body{margin:0;background:#f3f6fb;color:#26354d;font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.login{max-width:520px;margin:55px auto;background:white;padding:35px 25px;border-radius:28px;text-align:center;box-shadow:0 10px 35px #dce4ef}
+.logo{background:#176ba5;color:white;width:85px;height:85px;border-radius:24px;margin:auto;display:grid;place-items:center;font-size:38px;font-weight:bold}
+h1{color:#176ba5}
+input,select{width:100%;padding:15px;border:1px solid #dce5f0;border-radius:12px;margin:9px 0;background:#fafcff}
+button{border:0;border-radius:12px;padding:13px 18px;background:#246eaa;color:white}
+.login button{width:100%;margin-top:15px}
+.muted{color:#8b9ab0;line-height:1.8}
+#app{display:none}
+header{background:white;margin:15px;padding:20px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header strong{font-size:23px}
+header button{background:#edf4ff;color:#246eaa}
+main{padding:15px;max-width:1100px;margin:auto}
+.welcome{margin:30px 5px}
+.welcome h2{font-size:27px}
+.stats,.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card,.panel{background:white;border:1px solid #e7edf5;border-radius:22px;padding:22px;margin-bottom:15px}
+.stat-label{color:#8999b0}
+.stat-number{font-size:36px;color:#326da9;font-weight:bold;margin-top:18px}
+.quick button{background:#f7faff;color:#286eac;border:1px solid #dce7f4;padding:24px 8px}
+.panel h3{font-size:22px}
+.item{padding:16px 5px;border-bottom:1px solid #e8edf4;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item button{padding:9px 13px}
+.danger{background:#b84a4a}
+.secondary{background:#eaf1fa;color:#286eac}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button{background:white;color:#315779;border:1px solid #dce5ef}
+nav button.active{background:#246eaa;color:white}
 .hidden{display:none!important}
-footer{text-align:center;color:#9aa8ba;padding:25px;font-size:13px}
-@media(max-width:400px){.grid{gap:9px}.dept{padding:14px 11px}}
+@media(max-width:480px){.login{margin:25px 12px}.stats,.quick{gap:10px}.card{padding:16px}.stat-number{font-size:30px}}
 </style>
 </head>
 <body>
 
-<div id="login" class="login">
- <div class="logo">C</div>
- <h1 class="brand">CollegeOS</h1>
- <p class="muted">نظام الإدارة الإلكترونية لكلية علوم الحاسوب وتكنولوجيا المعلومات<br>جامعة القادسية</p>
- <label>اسم المستخدم</label>
- <input id="username" placeholder="أدخل اسم المستخدم">
- <label>كلمة المرور</label>
- <input id="password" type="password" placeholder="أدخل كلمة المرور">
- <button class="btn full" onclick="login()">تسجيل الدخول</button>
- <p id="error" style="color:#d44"></p>
- <footer>إعداد وتطوير: أحمد ثائر طاهر</footer>
+<div class="login" id="login">
+<div class="logo">C</div>
+<h1>CollegeOS</h1>
+<p class="muted">نظام الإدارة الإلكترونية لكلية علوم الحاسوب وتكنولوجيا المعلومات<br>جامعة القادسية</p>
+<input id="username" placeholder="اسم المستخدم">
+<input id="password" type="password" placeholder="كلمة المرور">
+<select id="role">
+<option value="admin">الإدارة</option>
+<option value="teacher">التدريسي</option>
+<option value="student">الطالب</option>
+</select>
+<button onclick="login()">تسجيل الدخول</button>
+<p class="muted">نسخة تجريبية - إعداد وتطوير أحمد ثائر طاهر</p>
 </div>
 
-<div id="app" class="hidden">
+<div id="app">
 <header>
- <div>
-  <h2 id="pageTitle">لوحة التحكم</h2>
-  <small class="muted">أحمد ثائر طاهر | مدير النظام</small>
- </div>
- <button class="btn light" onclick="home()">⌂</button>
+<strong>CollegeOS | لوحة التحكم</strong>
+<div>
+<span id="userLabel"></span>
+<button onclick="logout()">خروج</button>
+</div>
 </header>
 
-<main class="container">
+<main>
+<div class="welcome">
+<h2>مرحباً بك في CollegeOS 👋</h2>
+<p class="muted">نظام الإدارة الإلكترونية لكلية علوم الحاسوب وتكنولوجيا المعلومات</p>
+</div>
 
-<section id="dashboard">
- <h1>مرحباً بك في <span class="brand">CollegeOS</span> 👋</h1>
- <p class="muted">لوحة الإدارة الإلكترونية لكلية علوم الحاسوب وتكنولوجيا المعلومات</p>
+<div class="stats">
+<div class="card"><div class="stat-label">الأقسام العلمية</div><div class="stat-number" id="deptCount">4</div></div>
+<div class="card"><div class="stat-label">إجمالي الطلبة</div><div class="stat-number" id="studentCount">0</div></div>
+<div class="card"><div class="stat-label">التدريسيون</div><div class="stat-number" id="teacherCount">0</div></div>
+<div class="card"><div class="stat-label">المواد الدراسية</div><div class="stat-number" id="courseCount">0</div></div>
+</div>
 
- <div class="grid">
-  <div class="card"><p class="muted">الأقسام العلمية</p><div class="stat">4</div></div>
-  <div class="card"><p class="muted">الطلبة</p><div class="stat">—</div></div>
-  <div class="card"><p class="muted">التدريسيون</p><div class="stat">—</div></div>
-  <div class="card"><p class="muted">المراحل الدراسية</p><div class="stat">4</div></div>
- </div>
-
- <div class="card">
-  <h3>الوصول السريع</h3>
-  <div class="actions">
-   <button class="action" onclick="showDepartments()"><span>▦</span>الأقسام العلمية</button>
-   <button class="action" onclick="coming('إدارة الطلبة')"><span>♙</span>إدارة الطلبة</button>
-   <button class="action" onclick="coming('التدريسيون')"><span>♧</span>التدريسيون</button>
-   <button class="action" onclick="coming('النتائج')"><span>✎</span>النتائج</button>
-   <button class="action" onclick="coming('الحضور')"><span>◷</span>الحضور</button>
-   <button class="action" onclick="coming('التقارير')"><span>▤</span>التقارير</button>
-  </div>
- </div>
+<section class="panel" style="margin-top:25px">
+<h3>الوصول السريع</h3>
+<div class="quick">
+<button onclick="show('departments')">الأقسام العلمية</button>
+<button onclick="show('students')">إدارة الطلبة</button>
+<button onclick="show('teachers')">التدريسيون</button>
+<button onclick="show('courses')">المواد الدراسية</button>
+<button onclick="show('attendance')">الحضور والغياب</button>
+<button onclick="show('results')">النتائج</button>
+<button onclick="show('reports')">التقارير</button>
+</div>
 </section>
 
-<section id="departments" class="hidden">
- <button class="btn light" onclick="home()">← لوحة التحكم</button>
- <h1>الأقسام العلمية</h1>
- <p class="muted">اختر القسم للدخول إلى ملفه الإداري.</p>
- <div id="departmentGrid" class="grid"></div>
-</section>
+<nav id="navigation">
+<button class="active" onclick="show('home',this)">الرئيسية</button>
+<button onclick="show('departments',this)">الأقسام</button>
+<button onclick="show('students',this)">الطلبة</button>
+<button onclick="show('teachers',this)">التدريسيون</button>
+<button onclick="show('courses',this)">المواد</button>
+<button onclick="show('attendance',this)">الحضور</button>
+<button onclick="show('results',this)">النتائج</button>
+<button onclick="show('reports',this)">التقارير</button>
+</nav>
 
-<section id="details" class="hidden">
- <button class="btn light" onclick="showDepartments()">← جميع الأقسام</button>
- <div class="card" style="margin-top:15px">
-  <h1 id="detailName"></h1>
-  <p class="muted">الملف الإداري للقسم العلمي</p>
-  <div class="tabs" id="tabs">
-   <button class="active" onclick="tab('overview',this)">نظرة عامة</button>
-   <button onclick="tab('students',this)">الطلبة</button>
-   <button onclick="tab('teachers',this)">التدريسيون</button>
-   <button onclick="tab('subjects',this)">المواد</button>
-   <button onclick="tab('stages',this)">المراحل</button>
-  </div>
-  <div id="tabContent"></div>
- </div>
-</section>
-
-<section id="other" class="hidden">
- <button class="btn light" onclick="home()">← رجوع</button>
- <div class="card" style="margin-top:15px">
-  <h1 id="otherTitle"></h1>
-  <p class="notice">هذه الوحدة قيد التطوير. ستتم إضافة وظائفها وقاعدة بياناتها في المراحل القادمة.</p>
- </div>
-</section>
-
+<div id="content" class="hidden"></div>
+<div id="home">
+<div class="panel">
+<h3>مرحباً في نظام CollegeOS</h3>
+<p class="muted">اختر القسم المطلوب من لوحة الوصول السريع لإدارة البيانات.</p>
+<p>جامعة القادسية</p>
+<p>كلية علوم الحاسوب وتكنولوجيا المعلومات</p>
+</div>
+</div>
 </main>
-<footer>CollegeOS © 2026 | جامعة القادسية</footer>
 </div>
 
 <script>
@@ -173,87 +124,129 @@ const departments=[
 "الأنظمة الطبية الذكية"
 ];
 
-let currentDepartment="";
+const keys={
+departments:"college_departments",
+students:"college_students",
+teachers:"college_teachers",
+courses:"college_courses",
+attendance:"college_attendance",
+results:"college_results"
+};
+
+function getData(key){
+return JSON.parse(localStorage.getItem(keys[key])||"null")||
+(key==="departments"?departments:[]);
+}
+function saveData(key,data){
+localStorage.setItem(keys[key],JSON.stringify(data));
+}
 
 function login(){
- const u=document.getElementById("username").value.trim();
- const p=document.getElementById("password").value;
- if(u==="admin" && p==="123456"){
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  home();
- }else{
-  document.getElementById("error").textContent="اسم المستخدم أو كلمة المرور غير صحيحة";
- }
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+let r=document.getElementById("role").value;
+if(!u||!p){alert("أدخل اسم المستخدم وكلمة المرور");return;}
+if(p.length<4){alert("كلمة المرور يجب أن تكون 4 أحرف على الأقل");return;}
+sessionStorage.setItem("college_user",u);
+sessionStorage.setItem("college_role",r);
+openApp();
 }
 
-function hideAll(){
- ["dashboard","departments","details","other"].forEach(id=>
- document.getElementById(id).classList.add("hidden"));
+function openApp(){
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+let roles={admin:"مدير النظام",teacher:"تدريسي",student:"طالب"};
+document.getElementById("userLabel").textContent=
+sessionStorage.getItem("college_user")+" | "+
+roles[sessionStorage.getItem("college_role")];
+updateStats();
+}
+function logout(){
+sessionStorage.clear();
+location.reload();
 }
 
-function home(){
- hideAll();
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("pageTitle").textContent="لوحة التحكم";
+function updateStats(){
+document.getElementById("deptCount").textContent=getData("departments").length;
+document.getElementById("studentCount").textContent=getData("students").length;
+document.getElementById("teacherCount").textContent=getData("teachers").length;
+document.getElementById("courseCount").textContent=getData("courses").length;
 }
 
-function showDepartments(){
- hideAll();
- document.getElementById("departments").classList.remove("hidden");
- document.getElementById("pageTitle").textContent="الأقسام العلمية";
- const grid=document.getElementById("departmentGrid");
- grid.innerHTML="";
- departments.forEach((name,i)=>{
-  const b=document.createElement("button");
-  b.className="dept";
-  const num=document.createElement("div");
-  num.className="num";
-  num.textContent=String(i+1);
-  const strong=document.createElement("strong");
-  strong.textContent=name;
-  const small=document.createElement("small");
-  small.textContent="فتح ملف القسم ←";
-  b.append(num,strong,small);
-  b.onclick=()=>openDepartment(name);
-  grid.appendChild(b);
- });
+function show(page,btn){
+document.getElementById("home").classList.toggle("hidden",page!=="home");
+let content=document.getElementById("content");
+content.classList.toggle("hidden",page==="home");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(page==="home")return;
+render(page);
 }
 
-function openDepartment(name){
- currentDepartment=name;
- hideAll();
- document.getElementById("details").classList.remove("hidden");
- document.getElementById("pageTitle").textContent="ملف القسم";
- document.getElementById("detailName").textContent=name;
- const first=document.querySelector("#tabs button");
- tab("overview",first);
+const titles={
+departments:"الأقسام العلمية",
+students:"إدارة الطلبة",
+teachers:"التدريسيون",
+courses:"المواد الدراسية",
+attendance:"الحضور والغياب",
+results:"النتائج",
+reports:"التقارير"
+};
+
+function render(page){
+let c=document.getElementById("content");
+let data=getData(page);
+let admin=sessionStorage.getItem("college_role")==="admin";
+let html=`<section class="panel"><h3>${titles[page]}</h3>`;
+
+if(page==="reports"){
+html+=`<p>عدد الأقسام: ${getData("departments").length}</p>
+<p>عدد الطلبة: ${getData("students").length}</p>
+<p>عدد التدريسيين: ${getData("teachers").length}</p>
+<p>عدد المواد: ${getData("courses").length}</p>
+<button onclick="window.print()">طباعة التقرير</button>`;
+}else if(page==="departments"){
+html+=`<p class="muted">الأقسام الأربعة المعتمدة في الكلية</p>`;
+}else if(admin){
+html+=`<button onclick="addItem('${page}')">+ إضافة جديد</button>`;
 }
 
-function tab(type,button){
- document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
- const content=document.getElementById("tabContent");
- const messages={
- overview:"ملف القسم العلمي: "+currentDepartment+". ستضاف بيانات القسم الرسمية هنا.",
- students:"لا توجد سجلات طلبة مضافة حالياً. ستتاح هنا إضافة الطلبة والبحث عنهم.",
- teachers:"لا توجد سجلات تدريسيين مضافة حالياً. ستتاح هنا إدارة بيانات الكادر التدريسي.",
- subjects:"ستضاف هنا المواد والمقررات الدراسية الخاصة بالقسم.",
- stages:"المراحل الدراسية: المرحلة الأولى، المرحلة الثانية، المرحلة الثالثة، المرحلة الرابعة."
- };
- content.innerHTML="";
- const box=document.createElement("div");
- box.className="notice";
- box.textContent=messages[type];
- content.appendChild(box);
+if(page==="departments"||page==="students"||page==="teachers"||page==="courses"){
+data.forEach((item,i)=>{
+let name=typeof item==="string"?item:item.name;
+html+=`<div class="item"><span>${name||"بيانات"}</span>`;
+if(admin && page!=="departments"){
+html+=`<button class="danger" onclick="removeItem('${page}',${i})">حذف</button>`;
+}
+html+=`</div>`;
+});
+}else if(page==="attendance"||page==="results"){
+html+=`<p class="muted">سيتم ربط هذه الصفحة ببيانات الطلبة والمواد في مرحلة تطوير لاحقة.</p>`;
+}
+html+=`</section>`;
+c.innerHTML=html;
 }
 
-function coming(name){
- hideAll();
- document.getElementById("other").classList.remove("hidden");
- document.getElementById("pageTitle").textContent=name;
- document.getElementById("otherTitle").textContent=name;
+function addItem(page){
+if(sessionStorage.getItem("college_role")!=="admin")return;
+let name=prompt("أدخل الاسم أو عنوان السجل:");
+if(!name||!name.trim())return;
+let data=getData(page);
+data.push({name:name.trim()});
+saveData(page,data);
+updateStats();
+render(page);
 }
+function removeItem(page,index){
+if(!confirm("هل تريد حذف هذا السجل؟"))return;
+let data=getData(page);
+data.splice(index,1);
+saveData(page,data);
+updateStats();
+render(page);
+}
+
+if(sessionStorage.getItem("college_user"))openApp();
 </script>
 </body>
 </html>
