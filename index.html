@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CollegeOS | نظام إدارة الكلية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;background:#f4f7fc;color:#26364b}
+button,input{font:inherit}
+button{cursor:pointer}
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#eaf3ff,#fff)}
+.login-card{background:white;width:100%;max-width:410px;padding:35px 25px;border-radius:22px;box-shadow:0 12px 45px #1b4d8015;text-align:center}
+.logo{width:65px;height:65px;background:#1769aa;color:white;border-radius:18px;display:grid;place-items:center;font-size:27px;font-weight:bold;margin:0 auto 18px}
+.login-card h1{color:#1769aa;margin:0;font-size:27px}
+.sub{color:#8492a6;font-size:13px;margin:9px 0 28px}
+.field{text-align:right;margin:17px 0}
+.field label{display:block;font-size:13px;margin-bottom:8px;color:#42536b}
+.field input{width:100%;padding:14px;border:1px solid #dce5f0;border-radius:10px;outline:none;background:#fbfdff}
+.field input:focus{border-color:#1769aa}
+.primary{background:#1769aa;color:white;border:0;padding:14px;border-radius:10px;width:100%;font-weight:bold}
+.hint{font-size:11px;color:#94a3b8;margin-top:18px}
+#app{display:none}
+.sidebar{position:fixed;right:0;top:0;bottom:0;width:245px;background:#fff;border-left:1px solid #e8edf5;padding:22px 15px;z-index:5;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 25px;border-bottom:1px solid #edf1f7}
+.brand .logo{width:43px;height:43px;border-radius:12px;font-size:18px;margin:0}
+.brand strong{color:#1769aa;font-size:19px}
+.brand small{display:block;color:#9aa8ba;font-size:10px;margin-top:4px}
+.nav-title{font-size:11px;color:#a2adbd;margin:24px 10px 10px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;margin:4px 0;border:0;border-radius:10px;background:transparent;color:#64748b;text-align:right;font-size:14px}
+.nav button.active,.nav button:hover{background:#eaf3ff;color:#1769aa;font-weight:bold}
+.main{margin-right:245px;padding:25px;min-height:100vh}
+.topbar{background:#fff;border:1px solid #edf1f7;border-radius:14px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar h2{font-size:17px;margin:0}
+.user{font-size:12px;color:#64748b}
+.welcome{margin:25px 0}
+.welcome h1{font-size:23px;margin:0 0 8px}
+.welcome p{color:#8a98aa;font-size:13px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;border:1px solid #edf1f7;border-radius:14px;padding:19px}
+.stat span{font-size:12px;color:#8795a8}
+.stat strong{display:block;font-size:27px;color:#1769aa;margin-top:12px}
+.panel{background:white;border:1px solid #edf1f7;border-radius:14px;padding:20px;margin-top:20px}
+.panel h3{font-size:16px;margin:0 0 17px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick button{border:1px solid #e5edf7;background:#f9fbff;border-radius:11px;padding:17px 8px;color:#1769aa}
+.quick button span{display:block;font-size:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:13px 9px;text-align:right;border-bottom:1px solid #edf1f7}
+th{color:#8190a4;background:#f8faff}
+.content-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.content-title button{border:0;border-radius:9px;background:#1769aa;color:white;padding:10px 14px}
+.search{width:100%;padding:12px;border:1px solid #dce5f0;border-radius:9px;margin:15px 0}
+.mobile-menu{display:none;border:0;background:#eaf3ff;color:#1769aa;border-radius:8px;padding:9px}
+.overlay{display:none}
+@media(max-width:800px){
+.sidebar{transform:translateX(100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-right:0;padding:13px}
+.mobile-menu{display:block}
+.cards{grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{padding:14px}
+.stat strong{font-size:23px}
+.quick{grid-template-columns:repeat(2,1fr)}
+.topbar{padding:12px}
+.welcome h1{font-size:20px}
+.panel{padding:13px;overflow-x:auto}
+table{min-width:480px}
+}
+</style>
+</head>
+<body>
+
+<section class="login-page" id="login">
+<div class="login-card">
+<div class="logo">C</div>
+<h1>CollegeOS</h1>
+<div class="sub">نظام الإدارة الإلكترونية لكلية علوم الحاسوب وتكنولوجيا المعلومات<br>جامعة القادسية</div>
+<div class="field">
+<label>اسم المستخدم</label>
+<input id="username" placeholder="أدخل اسم المستخدم">
+</div>
+<div class="field">
+<label>كلمة المرور</label>
+<input id="password" type="password" placeholder="أدخل كلمة المرور">
+</div>
+<button class="primary" onclick="loginNow()">تسجيل الدخول</button>
+<div class="hint">إعداد وتطوير: أحمد ثائر طاهر</div>
+</div>
+</section>
+
+<div id="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<div class="logo">C</div>
+<div><strong>CollegeOS</strong><small>إدارة الكلية الإلكترونية</small></div>
+</div>
+<div class="nav-title">القائمة الرئيسية</div>
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)">▦ لوحة التحكم</button>
+<button onclick="showPage('students',this)">♙ شؤون الطلبة</button>
+<button onclick="showPage('teachers',this)">♧ التدريسيون</button>
+<button onclick="showPage('departments',this)">▤ الأقسام العلمية</button>
+<button onclick="showPage('subjects',this)">▣ المواد الدراسية</button>
+<button onclick="showPage('exams',this)">✎ الامتحانات والنتائج</button>
+<button onclick="showPage('attendance',this)">◷ الحضور والغياب</button>
+<button onclick="showPage('staff',this)">♧ الموظفون</button>
+<button onclick="showPage('letters',this)">▤ الكتب الرسمية</button>
+<button onclick="showPage('reports',this)">▥ التقارير</button>
+</nav>
+<div class="nav-title">الحساب</div>
+<nav class="nav">
+<button onclick="logout()">⇥ تسجيل الخروج</button>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+<h2 id="pageTitle">لوحة التحكم</h2>
+</div>
+<div class="user">أحمد ثائر طاهر | مدير النظام</div>
+</header>
+<div id="pageContent">
+<section class="welcome">
+<h1>مرحباً بك في CollegeOS 👋</h1>
+<p>لوحة الإدارة الإلكترونية لكلية علوم الحاسوب وتكنولوجيا المعلومات</p>
+</section>
+<div class="cards">
+<div class="stat"><span>إجمالي الطلبة</span><strong>1,250</strong></div>
+<div class="stat"><span>التدريسيون</span><strong>68</strong></div>
+<div class="stat"><span>الأقسام العلمية</span><strong>4</strong></div>
+<div class="stat"><span>المراحل الدراسية</span><strong>4</strong></div>
+</div>
+<div class="panel">
+<h3>الوصول السريع</h3>
+<div class="quick">
+<button onclick="showPage('students')">♙<span>إدارة الطلبة</span></button>
+<button onclick="showPage('teachers')">♧<span>التدريسيون</span></button>
+<button onclick="showPage('departments')">▤<span>الأقسام العلمية</span></button>
+<button onclick="showPage('exams')">✎<span>النتائج</span></button>
+<button onclick="showPage('attendance')">◷<span>الحضور</span></button>
+<button onclick="showPage('reports')">▥<span>التقارير</span></button>
+</div>
+</div>
+<div class="panel">
+<h3>آخر التحديثات</h3>
+<p style="font-size:13px;color:#8492a6">مرحباً بك في النسخة الأولية من نظام CollegeOS. يمكنك استعراض أقسام النظام من القائمة الجانبية.</p>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+const pages={
+students:["شؤون الطلبة","إدارة ملفات الطلبة ومعلوماتهم"],
+teachers:["التدريسيون","إدارة بيانات الكادر التدريسي"],
+departments:["الأقسام العلمية","إدارة الأقسام والمراحل الدراسية"],
+subjects:["المواد الدراسية","إدارة المواد والمناهج"],
+exams:["الامتحانات والنتائج","متابعة الدرجات والنتائج"],
+attendance:["الحضور والغياب","متابعة سجلات الحضور"],
+staff:["الموظفون","إدارة شؤون الموظفين"],
+letters:["الكتب الرسمية","إدارة الكتب الصادرة والواردة"],
+reports:["التقارير والإحصائيات","تقارير الكلية وبياناتها"]
+};
+function loginNow(){
+let u=document.getElementById('username').value.trim();
+let p=document.getElementById('password').value;
+if(u==='admin'&&p==='123456'){
+document.getElementById('login').style.display='none';
+document.getElementById('app').style.display='block';
+}else{alert('بيانات الدخول التجريبية: admin / 123456');}
+}
+function logout(){
+document.getElementById('app').style.display='none';
+document.getElementById('login').style.display='flex';
+}
+function showPage(key,btn){
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+let title=pages[key]?.[0]||'لوحة التحكم';
+document.getElementById('pageTitle').textContent=title;
+let html='';
+if(key==='home'){
+location.reload();
+return;
+}
+html=`<section class="welcome"><h1>${title}</h1><p>${pages[key][1]}</p></section>
+<div class="panel"><div class="content-title"><h3>${title}</h3><button onclick="alert('هذه الخاصية ستُفعّل في المرحلة القادمة')">＋ إضافة جديد</button></div>
+<input class="search" placeholder="ابحث في ${title}..." oninput="filterRows(this.value)">
+<table><thead><tr><th>الاسم / العنوان</th><th>القسم</th><th>الحالة</th></tr></thead>
+<tbody id="rows"><tr><td>بيانات تجريبية</td><td>نظم المعلومات الحاسوبية</td><td>قيد الإعداد</td></tr>
+<tr><td>سجل تجريبي</td><td>علوم الحاسوب</td><td>قيد الإعداد</td></tr></tbody></table>
+<p style="font-size:11px;color:#94a3b8">هذه بيانات توضيحية وليست سجلات جامعية حقيقية.</p></div>`;
+document.getElementById('pageContent').innerHTML=html;
+document.getElementById('sidebar').classList.remove('open');
+}
+function filterRows(q){
+document.querySelectorAll('#rows tr').forEach(r=>{
+r.style.display=r.textContent.includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
