@@ -226,16 +226,65 @@ html+=`</section>`;
 c.innerHTML=html;
 }
 
+
 function addItem(page){
 if(sessionStorage.getItem("college_role")!=="admin")return;
-let name=prompt("أدخل الاسم أو عنوان السجل:");
-if(!name||!name.trim())return;
+
 let data=getData(page);
-data.push({name:name.trim()});
+let record={};
+
+if(page==="students"){
+let name=prompt("الاسم الرباعي للطالب:");
+if(!name || !name.trim())return;
+
+let universityId=prompt("الرقم الجامعي:");
+if(!universityId || !universityId.trim())return;
+
+let department=prompt("القسم العلمي:\n1- علوم الحاسوب\n2- نظم المعلومات الحاسوبية\n3- الأمن السيبراني\n4- الأنظمة الطبية الذكية");
+if(!department)return;
+
+let departments=[
+"علوم الحاسوب",
+"نظم المعلومات الحاسوبية",
+"الأمن السيبراني",
+"الأنظمة الطبية الذكية"
+];
+
+let departmentIndex=Number(department)-1;
+if(!departments[departmentIndex]){
+alert("رقم القسم غير صحيح");
+return;
+}
+
+let stage=prompt("المرحلة الدراسية (1 أو 2 أو 3 أو 4):");
+if(!["1","2","3","4"].includes(stage))return;
+
+let section=prompt("الشعبة (A أو B):");
+if(!section || !["A","B"].includes(section.trim().toUpperCase())){
+alert("أدخل الشعبة A أو B");
+return;
+}
+
+record={
+name:name.trim(),
+universityId:universityId.trim(),
+department:departments[departmentIndex],
+stage:stage,
+section:section.trim().toUpperCase()
+};
+
+}else{
+let name=prompt("أدخل الاسم أو عنوان السجل:");
+if(!name || !name.trim())return;
+record={name:name.trim()};
+}
+
+data.push(record);
 saveData(page,data);
 updateStats();
 render(page);
 }
+
 function removeItem(page,index){
 if(!confirm("هل تريد حذف هذا السجل؟"))return;
 let data=getData(page);
