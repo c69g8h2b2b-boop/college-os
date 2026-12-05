@@ -237,21 +237,17 @@ c.innerHTML=html;
 }
 
 
-function addItem(page){
-if(sessionStorage.getItem("college_role")!=="admin")return;
-
+function editItem(page,index){
 let data=getData(page);
-let record={};
+let item=data[index];
 
 if(page==="students"){
-let name=prompt("الاسم الرباعي للطالب:");
-if(!name || !name.trim())return;
 
-let universityId=prompt("الرقم الجامعي:");
-if(!universityId || !universityId.trim())return;
+let name=prompt("الاسم الرباعي:",item.name||"");
+if(name===null)return;
 
-let department=prompt("القسم العلمي:\n1- علوم الحاسوب\n2- نظم المعلومات الحاسوبية\n3- الأمن السيبراني\n4- الأنظمة الطبية الذكية");
-if(!department)return;
+let universityId=prompt("الرقم الجامعي:",item.universityId||"");
+if(universityId===null)return;
 
 let departments=[
 "علوم الحاسوب",
@@ -260,36 +256,52 @@ let departments=[
 "الأنظمة الطبية الذكية"
 ];
 
+let department=prompt(
+"القسم العلمي:\n1- علوم الحاسوب\n2- نظم المعلومات الحاسوبية\n3- الأمن السيبراني\n4- الأنظمة الطبية الذكية",
+String(departments.indexOf(item.department)+1)
+);
+if(department===null)return;
+
 let departmentIndex=Number(department)-1;
 if(!departments[departmentIndex]){
 alert("رقم القسم غير صحيح");
 return;
 }
 
-let stage=prompt("المرحلة الدراسية (1 أو 2 أو 3 أو 4):");
-if(!["1","2","3","4"].includes(stage))return;
-
-let section=prompt("الشعبة (A أو B):");
-if(!section || !["A","B"].includes(section.trim().toUpperCase())){
-alert("أدخل الشعبة A أو B");
+let stage=prompt("المرحلة الدراسية (1 أو 2 أو 3 أو 4):",item.stage||"1");
+if(stage===null)return;
+if(!["1","2","3","4"].includes(stage)){
+alert("المرحلة غير صحيحة");
 return;
 }
 
-record={
+let section=prompt("الشعبة (A أو B):",item.section||"A");
+if(section===null)return;
+section=section.trim().toUpperCase();
+
+if(!["A","B"].includes(section)){
+alert("الشعبة غير صحيحة");
+return;
+}
+
+item={
+...item,
 name:name.trim(),
 universityId:universityId.trim(),
 department:departments[departmentIndex],
 stage:stage,
-section:section.trim().toUpperCase()
+section:section
 };
 
 }else{
-let name=prompt("أدخل الاسم أو عنوان السجل:");
-if(!name || !name.trim())return;
-record={name:name.trim()};
+
+let name=prompt("تعديل الاسم:",item.name||"");
+if(name===null || !name.trim())return;
+item.name=name.trim();
+
 }
 
-data.push(record);
+data[index]=item;
 saveData(page,data);
 updateStats();
 render(page);
