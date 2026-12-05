@@ -223,7 +223,9 @@ data.forEach((item,i)=>{
 let name=typeof item==="string"?item:item.name;
 html+=`<div class="item"><span>${name||"بيانات"}</span>`;
 if(admin && page!=="departments"){
-html+=`<button class="danger" onclick="removeItem('${page}',${i})">حذف</button>`;
+html+=`
+<button class="secondary" onclick="editItem('${page}',${i})">تعديل</button>
+<button class="danger" onclick="removeItem('${page}',${i})">حذف</button>`;
 }
 html+=`</div>`;
 });
@@ -303,6 +305,20 @@ document.querySelectorAll("#content .item").forEach(item=>{
 let text=item.textContent.toLowerCase();
 item.style.display=text.includes(query)?"flex":"none";
 });
+}
+  function editItem(page,index){
+let data=getData(page);
+let item=data[index];
+
+let name=prompt("تعديل الاسم:",item.name||"");
+if(!name||!name.trim())return;
+
+item.name=name.trim();
+data[index]=item;
+
+saveData(page,data);
+updateStats();
+render(page);
 }
 function removeItem(page,index){
 if(!confirm("هل تريد حذف هذا السجل؟"))return;
