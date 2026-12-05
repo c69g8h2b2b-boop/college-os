@@ -197,6 +197,14 @@ let c=document.getElementById("content");
 let data=getData(page);
 let admin=sessionStorage.getItem("college_role")==="admin";
 let html=`<section class="panel"><h3>${titles[page]}</h3>`;
+  if(page==="students"){
+html+=`
+<div style="margin:15px 0">
+<input id="studentSearch"
+placeholder="ابحث بالاسم أو الرقم الجامعي..."
+oninput="filterStudents()">
+</div>`;
+}
 
 if(page==="reports"){
 html+=`<p>عدد الأقسام: ${getData("departments").length}</p>
@@ -285,6 +293,17 @@ updateStats();
 render(page);
 }
 
+  function filterStudents(){
+let input=document.getElementById("studentSearch");
+if(!input)return;
+
+let query=input.value.trim().toLowerCase();
+
+document.querySelectorAll("#content .item").forEach(item=>{
+let text=item.textContent.toLowerCase();
+item.style.display=text.includes(query)?"flex":"none";
+});
+}
 function removeItem(page,index){
 if(!confirm("هل تريد حذف هذا السجل؟"))return;
 let data=getData(page);
